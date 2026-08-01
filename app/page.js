@@ -46,6 +46,25 @@ const DATA = {
   ],
   projects: [
     {
+      title: "Medical Report Analyzer",
+      subtitle: "AI-powered medical report analysis system",
+      accent: "from-[#B5532A] to-[#8B3A1F]",
+      featured: true,
+      bullets: [
+        "AI system that reads ANY medical report — blood test, X-ray, CT, or MRI — automatically",
+        "No manual selection needed — auto-detects modality and routes to the right trained model",
+        "4 trained CNN models (ResNet18, transfer learning) — 86.5% to 100% accuracy",
+        "OCR-based blood report analysis with clinical range flagging",
+        "Google/email auth + per-user history (Firebase)",
+        "Full-stack: FastAPI + React, deployed on Render + Vercel"
+      ],
+      tech: ["FastAPI", "Python", "Machine Learning", "React", "PyTorch", "Firebase", "OCR"],
+      github: "https://github.com/Karthikeyan0625/medical-report-analyzer",
+      demo: "https://medical-report-analyzer-ebon.vercel.app/",
+      image: "//public//imagesmedical-report-analyzer.png",
+      deploy: ["Vercel+Render", "Firebase Hosting"]
+    },
+    {
       title: 'AutoSocial AI',
       subtitle: 'Intelligent Social Media Automation Platform',
       description: 'An AI-powered platform that creates, schedules and publishes content across 3 social media platforms — reducing manual effort by 90%+.',
@@ -668,6 +687,9 @@ function ProjectCard({ project, index }) {
 
           <div className="mt-6 flex gap-3">
             <a href={DATA.github} target="_blank" rel="noreferrer" className="btn-ghost text-sm py-2"><Github className="w-4 h-4" /> Source</a>
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary text-sm py-2"><ExternalLink className="w-4 h-4" /> Demo</a>
+            )}
             <a href="#contact" className="btn-primary text-sm py-2"><MessageSquare className="w-4 h-4" /> Discuss</a>
           </div>
         </div>
